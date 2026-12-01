@@ -79,3 +79,24 @@ INSERT IGNORE INTO categorie (designation, description) VALUES
 
 INSERT IGNORE INTO client (nom, telephone, email) VALUES
     ('Karim Benali', '0612345678', 'karim.benali@example.com');
+
+-- Produits de démonstration (réexécutable sans doublons)
+INSERT INTO produit (designation, prix_unitaire, quantite_stock, categorie_id)
+SELECT 'Clavier sans fil', 149.00, 25, c.id FROM categorie c
+WHERE c.designation = 'Informatique'
+  AND NOT EXISTS (SELECT 1 FROM produit p WHERE p.designation = 'Clavier sans fil');
+
+INSERT INTO produit (designation, prix_unitaire, quantite_stock, categorie_id)
+SELECT 'Souris optique', 89.00, 40, c.id FROM categorie c
+WHERE c.designation = 'Informatique'
+  AND NOT EXISTS (SELECT 1 FROM produit p WHERE p.designation = 'Souris optique');
+
+INSERT INTO produit (designation, prix_unitaire, quantite_stock, categorie_id)
+SELECT 'Bouilloire électrique', 299.00, 15, c.id FROM categorie c
+WHERE c.designation = 'Électroménager'
+  AND NOT EXISTS (SELECT 1 FROM produit p WHERE p.designation = 'Bouilloire électrique');
+
+INSERT INTO produit (designation, prix_unitaire, quantite_stock, categorie_id)
+SELECT 'Mixeur 600W', 449.00, 10, c.id FROM categorie c
+WHERE c.designation = 'Électroménager'
+  AND NOT EXISTS (SELECT 1 FROM produit p WHERE p.designation = 'Mixeur 600W');

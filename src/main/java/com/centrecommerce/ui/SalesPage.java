@@ -73,6 +73,7 @@ public class SalesPage extends JFrame {
         addMenuButton(sidebar, "Clients");
         addMenuButton(sidebar, "Ventes");
         addMenuButton(sidebar, "Bilan mensuel");
+        addMenuButton(sidebar, "Utilisateurs");
 
         sidebar.add(Box.createVerticalGlue());
 
@@ -277,6 +278,11 @@ public class SalesPage extends JFrame {
                     break;
 
                 case "Ventes":
+                    break;
+
+                case "Utilisateurs":
+                    new UsersPage().setVisible(true);
+                    dispose();
                     break;
 
                 case "Bilan mensuel":

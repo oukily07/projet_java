@@ -1,4 +1,3 @@
-
 package com.centrecommerce.ui;
 
 import java.awt.*;
@@ -26,7 +25,7 @@ public class MonthlyReportPage extends JFrame {
     private DefaultTableModel tableModel;
     private JComboBox<String> monthCombo;
     private final VenteService venteService = new VenteService();
-    private static final int REPORT_YEAR = 2026;
+    private JComboBox<Integer> yearCombo;
 
     public MonthlyReportPage() {
 
@@ -69,6 +68,7 @@ public class MonthlyReportPage extends JFrame {
         addMenuButton(sidebar, "Clients");
         addMenuButton(sidebar, "Ventes");
         addMenuButton(sidebar, "Bilan mensuel");
+        addMenuButton(sidebar, "Utilisateurs");
 
         sidebar.add(Box.createVerticalGlue());
 
@@ -110,10 +110,10 @@ public class MonthlyReportPage extends JFrame {
         titles.add(subtitle);
 
         String[] months = {
-            "Janvier 2026", "Février 2026", "Mars 2026",
-            "Avril 2026", "Mai 2026", "Juin 2026",
-            "Juillet 2026", "Août 2026", "Septembre 2026",
-            "Octobre 2026", "Novembre 2026", "Décembre 2026"
+            "Janvier", "Février", "Mars",
+            "Avril", "Mai", "Juin",
+            "Juillet", "Août", "Septembre",
+            "Octobre", "Novembre", "Décembre"
         };
 
         monthCombo = new JComboBox<>(months);
@@ -121,8 +121,23 @@ public class MonthlyReportPage extends JFrame {
         monthCombo.setFont(new Font("Arial", Font.PLAIN, 13));
         monthCombo.setPreferredSize(new Dimension(160, 38));
 
+        int currentYear = LocalDate.now().getYear();
+        Integer[] years = new Integer[5];
+        for (int i = 0; i < years.length; i++) {
+            years[i] = currentYear - i;
+        }
+        yearCombo = new JComboBox<>(years);
+        yearCombo.setSelectedIndex(0);
+        yearCombo.setFont(new Font("Arial", Font.PLAIN, 13));
+        yearCombo.setPreferredSize(new Dimension(90, 38));
+
+        JPanel filters = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        filters.setOpaque(false);
+        filters.add(monthCombo);
+        filters.add(yearCombo);
+
         header.add(titles, BorderLayout.WEST);
-        header.add(monthCombo, BorderLayout.EAST);
+        header.add(filters, BorderLayout.EAST);
 
         // CARTES STATISTIQUES
         JPanel statistics = new JPanel(new GridLayout(1, 4, 15, 15));
@@ -216,6 +231,7 @@ public class MonthlyReportPage extends JFrame {
 
         // FILTRE DU MOIS
         monthCombo.addActionListener(e -> loadReport());
+        yearCombo.addActionListener(e -> loadReport());
 
         loadReport();
     }
@@ -224,10 +240,11 @@ public class MonthlyReportPage extends JFrame {
     private void loadReport() {
 
         int month = monthCombo.getSelectedIndex() + 1;
+        int year = (Integer) yearCombo.getSelectedItem();
 
         try {
             BilanMensuel bilan =
-                venteService.getBilanMensuel(month, REPORT_YEAR);
+                venteService.getBilanMensuel(month, year);
 
             double average = bilan.nombreVentes() == 0
                 ? 0 : bilan.chiffreAffaires() / bilan.nombreVentes();
@@ -333,6 +350,11 @@ public class MonthlyReportPage extends JFrame {
 
                 case "Ventes":
                     new SalesPage().setVisible(true);
+                    dispose();
+                    break;
+
+                case "Utilisateurs":
+                    new UsersPage().setVisible(true);
                     dispose();
                     break;
 
