@@ -41,4 +41,8 @@ public class VenteService {
         }
         return venteDAO.genererBilanMensuel(mois, annee);
     }
+
+    public List<LigneVente> getLignesVente(int venteId) throws SQLException {
+        return venteDAO.listerLignes(venteId);
+    }
 }

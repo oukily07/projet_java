@@ -1,14 +1,20 @@
 package com.centrecommerce.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.centrecommerce.config.DatabaseConnection;
 import com.centrecommerce.model.BilanMensuel;
 import com.centrecommerce.model.Client;
 import com.centrecommerce.model.LigneVente;
+import com.centrecommerce.model.Produit;
 import com.centrecommerce.model.Vente;
-
-import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class VenteDAO {
 
@@ -172,5 +178,33 @@ public class VenteDAO {
         }
 
         return new BilanMensuel(mois, annee, nombreVentes, chiffreAffaires, topProduits);
+    }
+
+    /** Lignes (produits, quantités, prix) d'une vente, pour l'écran de détails. */
+    public List<LigneVente> listerLignes(int venteId) throws SQLException {
+        List<LigneVente> lignes = new ArrayList<>();
+        String sql = """
+            SELECT lv.id, lv.quantite, lv.prix_unitaire, p.id AS produit_id, p.designation
+            FROM ligne_vente lv
+            JOIN produit p ON lv.produit_id = p.id
+            WHERE lv.vente_id = ?
+            ORDER BY lv.id
+        """;
+        Connection conn = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, venteId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Produit produit = new Produit();
+                    produit.setId(rs.getInt("produit_id"));
+                    produit.setDesignation(rs.getString("designation"));
+                    lignes.add(new LigneVente(
+                        rs.getInt("id"), null, produit,
+                        rs.getInt("quantite"), rs.getDouble("prix_unitaire")
+                    ));
+                }
+            }
+        }
+        return lignes;
     }
 }

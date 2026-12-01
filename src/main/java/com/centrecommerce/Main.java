@@ -1,11 +1,13 @@
 package com.centrecommerce;
 
-import com.centrecommerce.config.DatabaseConnection;
-import com.formdev.flatlaf.FlatLightLaf;
-
-import javax.swing.*;
-import java.awt.*;
 import java.sql.SQLException;
+
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
+import com.centrecommerce.config.DatabaseConnection;
+import com.centrecommerce.ui.loginPage;
+import com.formdev.flatlaf.FlatLightLaf;
 
 /**
  * Point d'entrée de l'application : applique le thème FlatLaf, vérifie la connexion
@@ -33,20 +35,7 @@ public class Main {
         });
     }
 
-    /**
-     * TODO (frontend) : remplacer le corps de cette méthode par
-     *     new LoginFrame().setVisible(true);
-     * LoginFrame doit appeler UtilisateurDAO.authentifier(login, motDePasse),
-     * puis ouvrir la fenêtre principale si le résultat n'est pas vide.
-     * La fenêtre ci-dessous n'est qu'un espace réservé.
-     */
     private static void ouvrirFenetreConnexion() {
-        JFrame frame = new JFrame("Gestion des ventes - Centre de commerce");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(new JLabel("Connexion MySQL OK - écran de login à brancher ici",
-            SwingConstants.CENTER), BorderLayout.CENTER);
-        frame.setSize(480, 200);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        new loginPage().setVisible(true);
     }
 }
