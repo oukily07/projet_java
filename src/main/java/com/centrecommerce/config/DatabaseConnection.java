@@ -6,9 +6,12 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/gestion_ventes?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "root";
+    // Valeurs par défaut, modifiables sans recompiler via les variables d'environnement
+    // DB_URL, DB_USER et DB_PASSWORD (utile si le MySQL de la machine de démo est configuré autrement).
+    private static final String URL = System.getenv().getOrDefault("DB_URL",
+        "jdbc:mysql://localhost:3306/gestion_ventes?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+    private static final String USER = System.getenv().getOrDefault("DB_USER", "root");
+    private static final String PASSWORD = System.getenv().getOrDefault("DB_PASSWORD", "root");
 
     private static DatabaseConnection instance;
     private Connection connection;

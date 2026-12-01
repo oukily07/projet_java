@@ -69,7 +69,9 @@ CREATE TABLE IF NOT EXISTS ligne_vente (
 );
 
 -- Sample seed data for testing
-INSERT IGNORE INTO utilisateur (login, password) VALUES ('admin', 'admin123');
+-- Mot de passe 'admin123' stocké haché en SHA-256 (voir PasswordUtil)
+INSERT IGNORE INTO utilisateur (login, password) VALUES
+    ('admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9');
 
 INSERT IGNORE INTO categorie (designation, description) VALUES
     ('Informatique', 'Ordinateurs, périphériques et accessoires'),
